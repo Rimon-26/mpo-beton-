@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>এমপিওভুক্ত শিক্ষক বেতন-নির্ধারক</title>
+<meta name="theme-color" content="#0F4D3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:'Nikosh';src:url('NikoshBAN.ttf') format('truetype');font-display:swap;size-adjust:110%}
+button,input,select,summary{font-family:'Nikosh',sans-serif}
+*{box-sizing:border-box} body{margin:0}
+input[type=number]{-moz-appearance:textfield} input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+body{min-height:100vh;background:#F6F1E4;font-family:'Nikosh',sans-serif;color:#1B2A22;padding:28px 14px 60px}
+.sheet{width:100%;max-width:680px;margin:auto}
+.header{margin-bottom:22px}.sealRow{display:flex;align-items:center;gap:14px}.seal{width:54px;height:54px;border-radius:50%;background:#0F4D3A;color:#F6F1E4;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;box-shadow:0 2px 0 #0a3428}
+.title{font-size:22px;font-weight:700;margin:0;color:#0F4D3A;line-height:1.3}.subtitle{margin:4px 0 0;font-size:14px;color:#5B6B5F}
+.formCard{background:#FFFDF7;border:1px solid #DCD2B8;border-radius:10px;padding:18px 18px 14px;margin-bottom:22px}
+.formGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.fieldLabel{font-size:13px;color:#5B6B5F}
+select,input[type=number]{padding:9px 10px;border-radius:7px;border:1px solid #C9BE9E;background:#fff;font-family:'Nikosh',sans-serif;font-size:14px;color:#1B2A22;width:100%}
+.checks{margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:#3E4B43}
+.checks label{display:flex;gap:8px;align-items:flex-start;line-height:1.5}.checks input{margin-top:4px}
+.note{margin-top:14px;margin-bottom:4px;font-size:13px;color:#7A6A3F;line-height:1.7;border-top:1px dashed #DCD2B8;padding-top:12px}
+.warn{margin-top:10px;font-size:13px;color:#A14B3A;line-height:1.6}
+.fixCard{background:#EEF4EC;border:1px solid #B9D0BE;border-radius:10px;padding:14px 16px;margin-bottom:22px}
+.fixTitle{font-weight:700;font-size:15px;color:#0F4D3A;margin-bottom:8px}
+.fixRow{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:#33463B;padding:3px 0}
+.fixRow b{color:#0F4D3A;white-space:nowrap}
+details{margin-top:10px;font-size:13px;color:#4A5750}summary{cursor:pointer;color:#0F4D3A;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{padding:3px 8px;border:1px solid #C9D8CD;border-radius:6px;background:#fff;font-size:12.5px}
+.chip.fx{background:#0F4D3A;color:#fff;border-color:#0F4D3A}.chip.i1{background:#C08A2E;color:#fff;border-color:#C08A2E}.chip.i2{background:#8A6A1E;color:#fff;border-color:#8A6A1E}
+.timeline{display:flex;flex-direction:column}.stageRow{display:flex;gap:14px}.stageMarkerCol{display:flex;flex-direction:column;align-items:center;width:18px;flex-shrink:0}.dot{width:12px;height:12px;border-radius:50%;background:#0F4D3A;margin-top:22px;flex-shrink:0}.dotCurrent{width:14px;height:14px;border-radius:50%;background:#C08A2E;margin-top:22px;flex-shrink:0}.line{width:2px;flex:1;background:#DCD2B8;margin-top:4px}
+.stageCard{flex:1;background:#FFFDF7;border:1px solid #E5DBC0;border-radius:10px;padding:14px 16px;margin-bottom:16px}.stageHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}.stageLabel{font-weight:600;font-size:15px;color:#0F4D3A}.stageSub{font-size:12.5px;color:#8A7C55;margin-top:2px;line-height:1.5}.stageTotal{font-weight:700;font-size:19px;color:#1B2A22;text-align:right;white-space:nowrap}.stageDelta{font-weight:500;font-size:11.5px;color:#0F4D3A;margin-top:2px}.breakdown{border-top:1px dashed #E5DBC0;padding-top:8px;display:flex;flex-direction:column;gap:5px}.breakItem{display:flex;justify-content:space-between;font-size:13px;color:#4A5750}.negative{color:#A14B3A}.totalRow{font-weight:700;color:#1B2A22;border-top:1px solid #E5DBC0;padding-top:5px;margin-top:2px}.fixSum{background:#0F4D3A;color:#F6F1E4;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.7}.fixSum b{font-size:17px}.fixSep{border-top:1px dashed #B9D0BE;margin:6px 0}
+.footer{margin-top:8px;font-size:12px;color:#8A7C55;text-align:center;line-height:1.6}.creditPhoto{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #0F4D3A;display:block;margin:0 auto 10px;box-shadow:0 2px 0 #0a3428}.credit{margin-top:22px;padding-top:16px;border-top:1px solid #DCD2B8;text-align:center}.creditName{font-size:15px;font-weight:700;color:#0F4D3A;margin-bottom:3px}.creditRole{font-size:13px;color:#5B6B5F;line-height:1.6}
+@media(max-width:520px){body{padding:18px 10px 45px}.title{font-size:19px}.subtitle{font-size:12px}.formCard{padding:14px}.stageRow{gap:9px}.stageCard{padding:12px}.stageTotal{font-size:17px}.stageHead{gap:5px}.breakItem{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="header"><div class="sealRow"><div class="seal">৯</div><div><h1 class="title">এমপিওভুক্ত শিক্ষক বেতন-নির্ধারক</h1><p class="subtitle">জাতীয় বেতনস্কেল ২০২৬ (এস.আর.ও. ৩৪৭-আইন/২০২৬) — বেতন ফিক্সেশন ও রূপান্তর হিসাব, গ্রেড ১ থেকে ২০</p></div></div></header>
+
+<p class="warn" style="margin:0 0 14px;text-align:center">এটি সরকারি অ্যাপ নয়। চূড়ান্ত বেতন সরকারি আদেশ অনুযায়ী।</p>
+
+<section class="formCard">
+<div class="formGrid">
+<label class="field"><span class="fieldLabel">বেতন গ্রেড</span><select id="grade"></select></label>
+<label class="field"><span class="fieldLabel">বর্তমান বেসিক (৳)</span><input id="basic" type="number" value="24260"></label>
+<label class="field"><span class="fieldLabel">কর্তনের হার (%) — সবার জন্য</span><input id="dedPct" type="number" value="10"></label>
+<label class="field"><span class="fieldLabel">প্রণোদনা হার — শুধু বর্তমান স্কেলে (%)</span><input id="incPct" type="number" value="10"></label>
+<label class="field"><span class="fieldLabel">বাড়ি ভাড়ার হার (%)</span><input id="hrPct" type="number" value="15"></label>
+<label class="field"><span class="fieldLabel">বাড়ি ভাড়ার সর্বনিম্ন (৳)</span><input id="hrMin" type="number" value="2000"></label>
+<label class="field"><span class="fieldLabel">চিকিৎসা ভাতা (৳)</span><input id="medical" type="number" value="500"></label>
+</div>
+<div class="checks">
+<label><input type="checkbox" id="stepBack" checked><span>এই বেসিক জুলাই ২০২৬-এর (পুরনো স্কেলে ইনক্রিমেন্টের পর) — ফিক্সেশন হবে এক ধাপ আগের ৩০ জুন ২০২৬-এর বেসিক দিয়ে। জুনের বেসিক দিলে টিক তুলে দিন।</span></label>
+<label><input type="checkbox" id="i26" checked><span>১ জুলাই ২০২৬-এর বার্ষিক ইনক্রিমেন্ট প্রযোজ্য (নতুন যোগদানকারীর কোয়ালিফাইং চাকরি ৬ মাসের কম হলে বন্ধ করুন)</span></label>
+<label><input type="checkbox" id="i27" checked><span>১ জুলাই ২০২৭-এর বার্ষিক ইনক্রিমেন্ট প্রযোজ্য</span></label>
+</div>
+<p id="warn" class="warn"></p>
+<p id="note" class="note"></p>
+</section>
+
+<section id="fix" class="fixCard"></section>
+<section id="timeline" class="timeline"></section>
+
+<section class="formCard" id="arrCard">
+<div class="fixTitle" style="font-size:16px">বকেয়া হিসাব — ১ জুলাই ২০২৬ থেকে</div>
+<div class="formGrid">
+<label class="field"><span class="fieldLabel">জুলাই ২০২৬ থেকে কত পূর্ণ মাসের বকেয়া</span><input id="arrM" type="number" min="0" max="24" value="2"></label>
+<label class="field"><span class="fieldLabel">এর পরের মাসের অতিরিক্ত দিন (ঐচ্ছিক)</span><input id="arrD" type="number" min="0" max="30" value="0"></label>
+<label class="field"><span class="fieldLabel">প্রণোদনা পেয়েছেন কত মাস (জুলাই থেকে)</span><input id="incM" type="number" min="0" max="24" value="2"></label>
+<label class="field"><span class="fieldLabel">প্রতি মাসে পাওয়া নিট মোট (৳) — ঐচ্ছিক</span><input id="paidOv" type="number" placeholder="ফাঁকা = হিসাব করা হবে"></label>
+</div>
+<p class="note" style="margin-top:12px">বকেয়া = নতুন স্কেলে যা পাওনা − পুরনো হারে যা পেয়েছেন। নতুন পাওনায় প্রণোদনা নেই; আর পাওয়া অঙ্কে প্রণোদনা শুধু যে মাসগুলোতে পেয়েছেন সেগুলোতেই ধরা হয়, তাই প্রণোদনার সমন্বয় নিজে থেকেই হয়ে যায়। গেজেট অনুযায়ী বকেয়া ১ জুলাই ২০২৬ থেকে আদেশ জারির তারিখ (১৭ সেপ্টেম্বর ২০২৬) পর্যন্ত সময়ের; সেপ্টেম্বরের বেতন পুরনো হারে নিয়ে থাকলে মাস ৩ করুন বা দিন যোগ করুন।</p>
+<div id="arr"></div>
+</section>
+
+<footer class="footer">নতুন স্কেলের ধাপগুলো গেজেটের স্ক্যান কপি থেকে টাইপ করা — উপরের "নতুন স্কেলের ধাপ" অংশ গেজেটের সাথে একবার মিলিয়ে নিন। এই গেজেট সরকারি কর্মচারীদের জন্য; এমপিও শিক্ষকদের চূড়ান্ত আদেশে ভিন্নতা থাকলে উপরের হার-ঘরগুলো নিজে সমন্বয় করে নিন। বকেয়ার হিসাব আলাদা অংশে দেওয়া আছে।</footer>
+<div class="credit"><img class="creditPhoto" alt="মাহফুজুর রহমান রিমন" src="data:image/jpeg;base64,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"><div class="creditRole">এপসটি তৈরি করেছেন</div><div class="creditName">মাহফুজুর রহমান রিমন</div><div class="creditRole">প্রভাষক, ফিন্যান্স, ব্যাংকিং ও বিমা</div><div class="creditRole">মাধাইয়া মুক্তিযোদ্ধা স্মৃতি কলেজ, চান্দিনা, কুমিল্লা</div><div class="creditRole" style="margin-top:6px">📞 <a href="tel:+8801521445830" style="color:#0F4D3A;text-decoration:none">01521-445830</a></div><div class="creditRole">✉️ <a href="mailto:rimon.mahafuj@gmail.com" style="color:#0F4D3A;text-decoration:none">rimon.mahafuj@gmail.com</a></div></div>
+</div>
+<script>
+// পুরনো স্কেল (২০১৫) — প্রারম্ভিক ধাপ
+const OLD_SCALE={
+1:[78000],
+2:[66000,68480,71050,73720,76490],
+3:[56500,58760,61120,63570,66120,68770,71530,74800],
+4:[50000,52000,54080,56250,58500,60840,63280,65820,68460,71200],
+5:[43000,44940,46970,49090,51300,53610,56030,58560,61200,63960,66840,69850],
+6:[35500,37280,39150,41110,43170,45330,47600,49980,52480,55110,57870,60770,63810,67010],
+7:[29000,30450,31980,33580,35260,37030,38890,40840,42890,45040,47300,49670,52160,54770,57510,60390,63410],
+8:[23000,24150,25360,26630,27970,29370,30840,32390,34010,35720,37510,39390,41360,43430,45610,47900,50300,52820,55470],
+9:[22000,23100,24260,25480,26760,28100,29510,30990,32540,34170,35880,37680,39570,41550,43630,45820,48120,50530,53060],
+10:[16000,16800,17640,18530,19460,20440,21470,22550,23680,24870,26120,27430,28810,30260,31780,33370,35040,36800,38680],
+11:[12500,13130,13790,14480,15210,15980,16780,17620,18510,19440,20420,21450,22530,23660,24850,26100,27410,28790,30230],
+12:[11300,11870,12470,13100,13760,14450,15180,15940,16740,17580,18460,19390,20360,21380,22450,23580,24760,26000,27300],
+13:[11000,11550,12130,12740,13380,14050,14760,15500,16280,17100,17960,18860,19810,20810,21860,22960,24110,25320,26590],
+14:[10200,10710,11250,11820,12420,13050,13710,14400,15120,15880,16680,17520,18400,19320,20290,21310,22380,23500,24680],
+15:[9700,10190,10700,11240,11810,12410,13040,13700,14390,15110,15870,16670,17510,18390,19310,20280,21300,22370,23490],
+16:[9300,9770,10260,10780,11320,11890,12490,13120,13780,14470,15200,15960,16760,17600,18480,19410,20390,21410,22490],
+17:[9000,9450,9930,10430,10960,11510,12090,12700,13340,14010,14720,15460,16240,17060,17920,18820,19770,20760,21800],
+18:[8800,9240,9710,10200,10710,11250,11820,12420,13050,13710,14400,15120,15880,16680,17520,18400,19320,20290,21310],
+19:[8500,8930,9380,9850,10350,10870,11420,12000,12600,13230,13900,14600,15330,16100,16910,17760,18650,19590,20570],
+20:[8250,8670,9110,9570,10050,10560,11090,11650,12240,12860,13510,14190,14900,15650,16440,17270,18140,19050,20010]
+};
+const OLD_START={};for(const k in OLD_SCALE)OLD_START[k]=OLD_SCALE[k][0];
+// নতুন স্কেল (২০২৬) — গেজেটের ধাপসমূহ
+const NEW_SCALE={
+1:[156000],
+2:[132000,135700,139400,143200,147200,151200,153000],
+3:[113000,117000,121100,125300,129700,134300,139000,143800,148800],
+4:[100000,103500,107200,110900,114800,118800,123000,127300,131700,136300,142400],
+5:[86000,89500,93100,96800,100700,104700,108900,113200,117700,122500,127400,132400,139700],
+6:[71000,74600,78300,82200,86400,90700,95200,100000,105000,110200,115700,121500,127600,134000],
+7:[58000,60900,64000,67200,70500,74000,77800,81700,85900,90000,94500,99200,104200,109400,114900,120600,126800],
+8:[46000,48300,50800,53300,56000,58800,61700,64800,68000,71400,75000,78700,82700,86800,91100,95700,100500,105500,110800],
+9:[44000,46200,48600,51000,53500,56200,59000,62000,65100,68300,71700,75300,79100,83000,87200,91500,96100,100900,105900],
+10:[32000,33600,35300,37100,38900,40900,42900,45100,47300,49700,52200,54800,57500,60400,63400,66600,69900,73400,77100],
+11:[25000,26300,27600,29000,30400,32000,33600,35200,37000,38800,40800,42800,44900,47200,49500,52000,54600,57300,60500],
+12:[24300,25600,26800,28200,29600,31100,32600,34200,36000,37900,39600,41600,43700,45900,48200,50600,53100,55700,58700],
+13:[24000,25200,26500,27800,29200,30700,32200,33800,35500,37300,39100,41100,43200,45300,47600,49900,52400,55100,58000],
+14:[23500,24700,26000,27300,28600,30000,31500,33100,34800,36500,38300,40200,42300,44400,46600,48900,51300,53900,56600],
+15:[22800,24000,25200,26400,27800,29100,30600,32100,33700,35400,37200,39000,41000,43000,45200,47400,49800,52300,55200],
+16:[21900,23000,24200,25400,26700,28000,29400,30900,32400,34000,35700,37500,39400,41300,43400,45600,47900,50200,52900],
+17:[21400,22500,23600,24800,26100,27400,28700,30200,31700,33200,34900,36700,38500,40400,42400,44500,46800,49100,51900],
+18:[21000,22100,23200,24400,25600,26900,28200,29600,31100,32600,34300,36000,37800,39600,41600,43700,45900,48200,50900],
+19:[20500,21600,22700,23800,25000,26200,27500,28900,30300,31900,33400,35100,36900,38700,40600,42700,44800,47000,49600],
+20:[20000,21000,22100,23200,24400,25600,26900,28200,29600,31100,32600,34300,36000,37800,39600,41600,43700,45900,48400]
+};
+const bn=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const fmt=n=>Math.round(n).toLocaleString("bn-BD");
+const $=id=>document.getElementById(id);
+const num=id=>Number($(id).value)||0;
+for(let g=1;g<=20;g++){const o=document.createElement("option");o.value=g;o.textContent=`গ্রেড ${bn(g)} — পুরনো প্রারম্ভিক ৳${fmt(OLD_START[g])}`;$("grade").appendChild(o)}
+$("grade").value=9;
+
+// গেজেট অনুচ্ছেদ ৫(খ): পার্থক্য + নতুন প্রারম্ভিক ধাপ; সমান ধাপ থাকলে সেখানে, না থাকলে পরবর্তী উচ্চতর ধাপে
+function fixate(g,b){
+ const s=NEW_SCALE[g],o=OLD_START[g],diff=Math.max(b-o,0),sum=s[0]+diff;
+ let idx=s.findIndex(x=>x>=sum); if(idx<0) idx=s.length-1;
+ return {s,o,diff,sum,idx};
+}
+
+function render(){
+ const g=num("grade"),bIn=num("basic"),dedP=num("dedPct"),incP=num("incPct"),hrP=num("hrPct"),hrMin=num("hrMin"),med=num("medical");
+ const oldS=OLD_SCALE[g];let b=bIn,notFound=false;
+ if($("stepBack").checked&&bIn>oldS[0]){const k=oldS.indexOf(bIn);notFound=k<0;const j=k>0?k-1:oldS.filter(x=>x<bIn).length-1;b=oldS[j]}
+ else if(oldS.indexOf(bIn)<0) notFound=true;
+ const f=fixate(g,b),s=f.s,last=s.length-1;
+ const i26=Math.min(f.idx+($("i26").checked?1:0),last);
+ const i27=Math.min(i26+($("i27").checked?1:0),last);
+ const fixPay=s[f.idx],pay26=s[i26],pay27=s[i27];
+ const P=g<=9?[0.4,0.7]:[0.5,0.75];
+ const hr=base=>Math.max(Math.round(base*hrP/100),hrMin);
+ const mk=(basic,hrBase,inc)=>{const ded=Math.round(basic*dedP/100),h=hr(hrBase),i=Math.round(inc);return {basic,ded,inc:i,hr:h,med,total:basic-ded+i+h+med}};
+ const bas1=Math.round(b+P[0]*(pay26-b)),bas2=Math.round(b+P[1]*(pay26-b));
+ const diffAll=pay26-b,incA=pay26-fixPay,incB=pay27-pay26;
+ const P0=bn(P[0]*100),P1=bn(P[1]*100);
+ const rowsFull=[["ফিক্সেশনে নির্ধারিত বেতন",fixPay],["ইনক্রিমেন্ট ২০২৬ (১ জুলাই ২০২৬)",incA,"plus"],["ইনক্রিমেন্ট ২০২৭ (১ জুলাই ২০২৭)",incB,"plus"],["মোট বেসিক",pay27,"total"]];
+ const st=[
+  {label:"বর্তমান বেতন",sub:"আপনার দেওয়া বেসিক (২০১৫ স্কেল)",d:mk(bIn,bIn,bIn*incP/100),hrNote:`বেসিকের ${bn(hrP)}%`,rows:[["বেসিক",bIn]]},
+  {label:"১ম ধাপ",sub:`১ জুলাই – ৩১ ডিসেম্বর ২০২৬ · বেতনবৃদ্ধির অংশের ${P0}%`,d:mk(bas1,b,0),hrNote:"পুরনো বেসিকের উপর",rows:[["৩০ জুন ২০২৬-এর বেসিক",b],[`বেতনবৃদ্ধির অংশ (${P0}% × ৳${fmt(diffAll)})`,bas1-b,"plus"],["মোট বেসিক",bas1,"total"]]},
+  {label:"২য় ধাপ",sub:`১ জানুয়ারি – ৩০ জুন ২০২৭ · বেতনবৃদ্ধির অংশের ${P1}%`,d:mk(bas2,b,0),hrNote:"পুরনো বেসিকের উপর",rows:[["৩০ জুন ২০২৬-এর বেসিক",b],[`বেতনবৃদ্ধির অংশ (${P1}% × ৳${fmt(diffAll)})`,bas2-b,"plus"],["মোট বেসিক",bas2,"total"]]},
+  {label:"৩য় ধাপ",sub:"১ জুলাই ২০২৭ থেকে · ১০০% বেসিক — ডিসেম্বর ২০২৭ পর্যন্ত ভাতা অপরিবর্তিত",d:mk(pay27,b,0),hrNote:"পুরনো বেসিকের উপর",rows:rowsFull},
+  {label:"১ জানুয়ারি ২০২৮ থেকে",sub:"নতুন ভাতা কাঠামো — বাড়ি ভাড়া নতুন বেসিকের উপর",d:mk(pay27,pay27,0),hrNote:"নতুন বেসিকের উপর",rows:rowsFull}
+ ];
+
+ // সতর্কতা
+ let w="";
+ if(bIn<f.o) w=`বেসিক ৳${fmt(bIn)} গ্রেড ${bn(g)}-এর পুরনো প্রারম্ভিক ধাপ (৳${fmt(f.o)}) থেকে কম — গ্রেড বা বেসিক আবার দেখুন।`;
+ else if(g===1) w="গ্রেড ১ নির্ধারিত (একক) স্কেল — ইনক্রিমেন্ট নেই।";
+ else if(f.idx===last) w="ফিক্সেশনে সর্বোচ্চ ধাপে পৌঁছেছে — এর পর ইনক্রিমেন্ট ধরা হয়নি।";
+ else if(i26===last && $("i26").checked) w="ইনক্রিমেন্ট দিয়ে সর্বোচ্চ ধাপে পৌঁছেছে।";
+ if(notFound&&!w) w="দেওয়া বেসিকটি গ্রেড "+bn(g)+"-এর পুরনো স্কেলের ধাপের সাথে হুবহু মিলছে না — অঙ্কটি আবার দেখুন।";
+ $("warn").textContent=w;
+
+ $("note").innerHTML=`ফিক্সেশন হবে গেজেটের অনুচ্ছেদ ৫ অনুযায়ী: পুরনো স্কেলের প্রারম্ভিক ধাপ বিয়োগ করে পার্থক্য বের করে তা নতুন স্কেলের প্রারম্ভিক ধাপের সাথে যোগ; সমান ধাপ না থাকলে পরবর্তী উচ্চতর ধাপ। এরপর অনুচ্ছেদ ৯ অনুযায়ী ১ জুলাই ২০২৬-এ ১টি ইনক্রিমেন্ট। নতুন ও পুরনো বেতনের পার্থক্যের ${bn(P[0]*100)}% (জুলাই–ডিসেম্বর ২০২৬), ${bn(P[1]*100)}% (জানুয়ারি–জুন ২০২৭) এবং ১ জুলাই ২০২৭ থেকে পূর্ণ (আরেকটি ইনক্রিমেন্টসহ) দেওয়া হবে (${g<=9?"গ্রেড ১–৯":"গ্রেড ১০–২০"})। প্রণোদনা নতুন স্কেলে থাকবে না। ৩১ ডিসেম্বর ২০২৭ পর্যন্ত বাড়ি ভাড়া ও চিকিৎসা ভাতা ৩০ জুন ২০২৬-এর অঙ্কে (বাড়ি ভাড়া ${bn(hrP)}%, সর্বনিম্ন ৳${fmt(hrMin)}); নতুন হারের ভাতা ১ জানুয়ারি ২০২৮ থেকে।`;
+
+ // ফিক্সেশন কার্ড
+ $("fix").innerHTML=`<div class="fixSum">গ্রেড <b>${bn(g)}</b> · ৩০ জুন ২০২৬-এর বেসিক ৳${fmt(b)} → ফিক্সেশনে নির্ধারিত বেতন <b>৳${fmt(fixPay)}</b><br>ফিক্সেশনে বৃদ্ধি: <b>+৳${fmt(fixPay-b)}</b> · ধাপ ${bn(f.idx+1)}/${bn(s.length)}</div>
+ <div class="fixTitle">ফিক্সেশনের হিসাব</div>
+ ${b!==bIn?`<div class="fixRow"><span>দেওয়া বেসিক ৳${fmt(bIn)} (জুলাই ২০২৬) → এক ধাপ আগে, জুনের বেসিক</span><b>৳${fmt(b)}</b></div>`:""}
+ <div class="fixRow"><span>জুনের বেসিক − পুরনো প্রারম্ভিক (${fmt(b)} − ${fmt(f.o)})</span><b>৳${fmt(f.diff)}</b></div>
+ <div class="fixRow"><span>নতুন প্রারম্ভিক + পার্থক্য (${fmt(s[0])} + ${fmt(f.diff)})</span><b>৳${fmt(f.sum)}</b></div>
+ <div class="fixRow"><span>নতুন স্কেলে নির্ধারিত বেতন${f.sum===fixPay?" (হুবহু ধাপ)":" (পরবর্তী উচ্চতর ধাপ)"}</span><b>৳${fmt(fixPay)}</b></div>
+ <div class="fixSep"></div>
+ <div class="fixTitle">ইনক্রিমেন্ট ও মোট বেসিক</div>
+ <div class="fixRow"><span>ফিক্সেশনে নির্ধারিত বেতন</span><b>৳${fmt(fixPay)}</b></div>
+ <div class="fixRow"><span>+ ইনক্রিমেন্ট ২০২৬ (১ জুলাই ২০২৬)${incA===0?" — প্রযোজ্য নয়":""}</span><b>+৳${fmt(incA)}</b></div>
+ <div class="fixRow"><span><b>= মোট বেসিক (১ জুলাই ২০২৬)</b></span><b>৳${fmt(pay26)}</b></div>
+ <div class="fixRow"><span>বেতনবৃদ্ধির মোট অংশ (${fmt(pay26)} − ${fmt(b)})</span><b>৳${fmt(diffAll)}</b></div>
+ <div class="fixSep"></div>
+ <div class="fixRow"><span>${fmt(pay26)} + ইনক্রিমেন্ট ২০২৭ (১ জুলাই ২০২৭)${incB===0?" — প্রযোজ্য নয়":""}</span><b>+৳${fmt(incB)}</b></div>
+ <div class="fixRow"><span><b>= মোট বেসিক (১ জুলাই ২০২৭)</b></span><b>৳${fmt(pay27)}</b></div>
+ <details><summary>নতুন স্কেলের ধাপ (গ্রেড ${bn(g)}) — ${bn(s.length)}টি</summary><div class="chips">${s.map((v,i)=>`<span class="chip${i===f.idx?" fx":i===i26&&i26!==f.idx?" i1":i===i27&&i27!==i26?" i2":""}">${fmt(v)}</span>`).join("")}</div><div style="margin-top:8px;font-size:12px">গাঢ় সবুজ = ফিক্সেশনের ধাপ · সোনালি = ২০২৬-এর ইনক্রিমেন্ট · বাদামি = ২০২৭-এর ইনক্রিমেন্ট</div></details>`;
+
+ // ধাপসমূহ
+ $("timeline").innerHTML=st.map((x,i)=>{const d=x.d;return `<div class="stageRow"><div class="stageMarkerCol"><div class="${i===0?"dotCurrent":"dot"}"></div>${i!==st.length-1?'<div class="line"></div>':""}</div><div class="stageCard"><div class="stageHead"><div><div class="stageLabel">${x.label}</div><div class="stageSub">${x.sub}</div></div><div class="stageTotal">৳${fmt(d.total)}${i>0?`<div class="stageDelta">+৳${fmt(d.total-st[0].d.total)} বৃদ্ধি</div>`:""}</div></div><div class="breakdown">${x.rows.map(r=>`<div class="breakItem${r[2]==="total"?" totalRow":""}"><span>${r[0]}</span><span>${r[2]==="plus"?"+":""}৳${fmt(r[1])}</span></div>`).join("")}<div class="breakItem"><span>কর্তন (−${bn(dedP)}%)</span><span class="negative">−৳${fmt(d.ded)}</span></div>${i===0?`<div class="breakItem"><span>প্রণোদনা (+${bn(incP)}%)</span><span>+৳${fmt(d.inc)}</span></div>`:`<div class="breakItem"><span>প্রণোদনা</span><span>বাদ</span></div>`}<div class="breakItem"><span>বাড়ি ভাড়া (${x.hrNote}${d.hr===hrMin&&Math.round((i>=4?d.basic:b)*hrP/100)<hrMin?` — সর্বনিম্ন ৳${fmt(hrMin)}`:""})</span><span>+৳${fmt(d.hr)}</span></div><div class="breakItem"><span>চিকিৎসা ভাতা</span><span>+৳${fmt(d.med)}</span></div></div></div></div>`}).join("");
+ // ── বকেয়া ──
+ const MN=["জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর","জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন"];
+ const SN=["","১ম ধাপ","২য় ধাপ","৩য় ধাপ","২০২৮ কাঠামো"];
+ const sg=n=>(n<0?"−":"")+"৳"+fmt(Math.abs(n));
+ const N=Math.min(Math.max(Math.floor(num("arrM")),0),24),incM=Math.min(Math.max(Math.floor(num("incM")),0),24);
+ const D=N>=24?0:Math.min(Math.max(Math.floor(num("arrD")),0),30);
+ let pB=bIn;if(!$("stepBack").checked){const k=oldS.indexOf(bIn);if(k>=0&&k<oldS.length-1)pB=oldS[k+1]}
+ const pd=mk(pB,pB,pB*incP/100),ov=num("paidOv");
+ const paidWith=ov>0?ov:pd.total,incPaid=pd.inc,paidWithout=paidWith-incPaid;
+ let sumE=0,sumP=0,sumI=0;const rr=[];
+ for(let m=0;m<N+(D>0?1:0);m++){
+  const cal=(6+m)%12,yr=2026+Math.floor((6+m)/12),part=m>=N;
+  const frac=part?D/new Date(yr,cal+1,0).getDate():1;
+  const stg=m<6?1:m<12?2:m<18?3:4;
+  const ent=Math.round(st[stg].d.total*frac),pay=Math.round((m<incM?paidWith:paidWithout)*frac),ip=m<incM?Math.round(incPaid*frac):0;
+  sumE+=ent;sumP+=pay;sumI+=ip;
+  rr.push(`<div class="breakItem"><span>${MN[m%12]} ${bn(yr)}${part?" ("+bn(D)+" দিন)":""} <small style="color:#8A7C55">· ${SN[stg]} · পাওনা ${fmt(ent)} − পেয়েছেন ${fmt(pay)}${m<incM?" (প্রণোদনাসহ)":""}</small></span><span class="${ent-pay<0?"negative":""}">${sg(ent-pay)}</span></div>`);
+ }
+ $("arr").innerHTML=(N+D===0)?'<div class="warn">মাস সংখ্যা দিন।</div>':`<div class="fixSum">মোট বকেয়া: <b>${sg(sumE-sumP)}</b><br>নতুন পাওনা ${sg(sumE)} − পুরনো হারে পেয়েছেন ${sg(sumP)}</div><div class="breakdown">${rr.join("")}<div class="breakItem totalRow"><span>মোট বকেয়া</span><span>${sg(sumE-sumP)}</span></div></div><p class="note" style="margin-top:12px">জুলাইয়ে পাওয়া বেসিক ৳${fmt(pB)}; পাওয়া মাসিক নিট ৳${fmt(paidWith)} (প্রণোদনাসহ)। পাওয়া অঙ্কে প্রণোদনা ছিল মোট ৳${fmt(sumI)} — নতুন পাওনায় নেই, তাই বকেয়া থেকে সমন্বয় হয়ে গেছে।${(sumE-sumP)<0?" বকেয়া ঋণাত্মক মানে পাওয়া অঙ্ক পাওনার চেয়ে বেশি।":""}</p>`;
+}
+["grade","basic","dedPct","incPct","hrPct","hrMin","medical","i26","i27","stepBack","arrM","arrD","incM","paidOv"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="grade")$("incPct").value=num("grade")>=10?15:10;render()}));
+$("grade").addEventListener("change",()=>{$("incPct").value=num("grade")>=10?15:10;render()});
+render();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body></html>
